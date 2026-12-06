@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>9A4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070A1F;--panel:#12173D;--ink:#EEF0FF;--muted:#A3A9D6;--line:#2A3170;--pink:#FF7AC8;--cyan:#5CE1FF;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.planet{position:fixed;z-index:0;right:-30px;top:3%;width:min(34vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFB6E6,#7C5CFF 55%,#1B1F55 100%);box-shadow:0 0 80px rgba(124,92,255,.45)}
+.planet::after{content:"";position:absolute;left:-30%;right:-30%;top:40%;height:22%;border:3px solid rgba(92,225,255,.7);border-radius:50%;transform:rotate(-18deg)}
+.app{position:relative;z-index:1;max-width:560px;min-height:100vh;margin:0 auto;padding:3rem 1.25rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.v{width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.kick{margin:0;color:var(--cyan);font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+.title{position:relative;padding:.4rem 1.2rem;margin:.75rem 0}
+.title::before{content:"";position:absolute;inset:-6% -2%;border:2px solid rgba(92,225,255,.4);border-radius:50%;transform:rotate(-7deg)}
+.title::after{content:"";position:absolute;inset:-14% 4%;border:1px solid rgba(255,122,200,.35);border-radius:50%;transform:rotate(9deg)}
+h1{position:relative;white-space:nowrap;font:700 clamp(4.5rem,24vw,10rem)/1.1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.1em;margin:0 -.1em 0 0;color:#fff;text-shadow:0 0 30px rgba(92,225,255,.5),0 0 70px rgba(255,122,200,.3)}
+h2,h3{font:600 clamp(1.4rem,6vw,2rem)/1.2 "Be Vietnam Pro",system-ui,sans-serif;margin:0}
+h3{font-size:1.2rem}
+.lead,.hint{margin:0;color:var(--muted)}
+.lead{max-width:30ch;font-size:1.15rem}
+.err{margin:0;color:#FF8FA3;min-height:1.65em}
+button,.btn{font:inherit;font-weight:600;color:#070A1F;background:var(--cyan);border:0;border-radius:.8rem;padding:.8rem 1.4rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.btn{display:inline-block;background:var(--pink)}
+button:focus-visible,.btn:focus-within,.pb:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.big{font-size:1.15rem;padding:1rem 2.6rem;margin-top:1rem}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+input[type=text],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:.8rem;padding:.8rem 1rem}
+input:focus{outline:3px solid var(--cyan);outline-offset:2px}
+.grid{width:100%;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.grid img,.pb{width:calc((100% - 1rem)/3);aspect-ratio:1;border-radius:.8rem;overflow:hidden;object-fit:cover}
+.pb{position:relative;padding:0;background:none}
+.pb span{position:absolute;left:0;right:0;bottom:0;padding:1rem .5rem .4rem;font-size:.75rem;font-weight:500;color:#fff;background:linear-gradient(transparent,rgba(7,10,31,.85));text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb img{width:100%;height:100%;object-fit:cover;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lb{position:fixed;inset:0;z-index:5;width:100%;border-radius:0;background:rgba(3,5,18,.94);display:grid;place-items:center;padding:1rem}
+.lb img{max-width:100%;max-height:92vh;border-radius:.8rem}
+#lbc{margin-top:.5rem;color:var(--ink)}
+.ask{position:fixed;inset:0;z-index:6;background:rgba(3,5,18,.8);display:grid;place-items:center;padding:1.25rem}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:1.25rem;padding:1.5rem;max-width:340px;width:100%;display:flex;flex-direction:column;gap:.9rem;text-align:center}
+.qrbox{align-self:center;background:#fff;padding:12px;border-radius:.8rem;line-height:0}
+.qrbox img,.qrbox canvas{display:block}
+.qrurl{word-break:break-all;font-size:.8rem}
+.list{width:100%;display:grid;gap:.5rem}
+.nb{display:flex;justify-content:space-between;gap:1rem;font-weight:500;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);text-align:left;padding:.75rem 1rem}
+.nb:hover,.nb.me{border-color:var(--cyan)}
+.nb b{font-weight:500}.nb span{color:var(--muted);white-space:nowrap}
+.tile{position:relative;width:calc((100% - 1rem)/3);aspect-ratio:1}
+.tile .pb{width:100%;height:100%}
+.del{position:absolute;top:.3rem;right:.3rem;padding:.25rem .6rem;font-size:.75rem;background:rgba(7,10,31,.85);color:#fff}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="planet" aria-hidden="true"></div>
+<div class="app">
+  <section class="v" id="v1">
+    <p class="kick">Chào mừng đến với lớp</p>
+    <div class="title"><h1>9A4</h1></div>
+    <p class="lead">Cùng nhau lên đường khám phá vũ trụ.</p>
+    <p class="err" id="cfg"></p>
+    <button class="big" id="start">Bắt đầu</button>
+    <button class="ghost qrb">Mã QR của trang</button>
+  </section>
+  <section class="v" id="v2" hidden>
+    <h2 id="at">Tạo tài khoản</h2>
+    <input type="text" id="nm" list="ns" maxlength="40" placeholder="Tên của bạn" autocomplete="off" aria-label="Tên của bạn">
+    <datalist id="ns"></datalist>
+    <input type="password" id="pw" maxlength="40" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="off" aria-label="Mật khẩu">
+    <input type="text" id="code" maxlength="40" placeholder="Mã lớp" autocomplete="off" aria-label="Mã lớp">
+    <p class="err" id="err" role="alert"></p>
+    <button id="go">Tạo tài khoản</button>
+    <button class="ghost" id="sw">Đã có tài khoản? Đăng nhập</button>
+    <button class="ghost" id="back">Quay lại</button>
+  </section>
+  <section class="v" id="v3" hidden>
+    <h2 id="hello"></h2>
+    <p class="hint">Chọn bao nhiêu ảnh tùy thích rồi bấm Đăng ảnh.</p>
+    <label class="btn">Chọn ảnh<input class="sr" type="file" accept="image/*" multiple id="file"></label>
+    <button class="ghost" id="perm" hidden>Cho phép chọn nhiều ảnh</button>
+    <div class="grid" id="mine"></div>
+    <p class="err" id="e3" role="alert"></p>
+    <button id="post">Đăng ảnh</button>
+    <button class="ghost" id="skip">Xem ảnh của lớp</button>
+    <button class="ghost" id="out1">Đăng xuất</button>
+  </section>
+  <section class="v" id="v4" hidden>
+    <h2>Ảnh của ai</h2>
+    <div class="v" id="plist"><p class="hint" id="cnt"></p><div class="list" id="people"></div></div>
+    <div class="v" id="pview" hidden><h3 id="pt"></h3><div class="grid" id="pg"></div><button id="pup" hidden>Thêm ảnh</button><button class="ghost" id="pback">Quay lại danh sách</button></div>
+    <button id="add">Đăng thêm ảnh</button>
+    <button class="ghost" id="ref">Làm mới</button>
+    <button class="ghost qrb">Mã QR của trang</button>
+    <button class="ghost" id="out2">Đăng xuất</button>
+  </section>
+</div>
+<div class="ask" id="qr" hidden role="dialog" aria-modal="true" aria-labelledby="qt"><div class="box"><h3 id="qt">Quét để vào trang 9A4</h3><div class="qrbox" id="qrbox"></div><p class="hint qrurl" id="qrurl"></p><button class="ghost" id="qrx">Đóng</button></div></div>
+<div class="ask" id="ask" hidden role="dialog" aria-modal="true" aria-labelledby="at2"><div class="box"><h3 id="at2">Cho phép chọn nhiều ảnh?</h3><p class="hint">Nếu cho phép, bạn chọn được nhiều ảnh cùng lúc. Nếu không, bạn chỉ chọn được từng ảnh một. Trang chỉ nhận những ảnh bạn tự chọn.</p><button id="yes">Cho phép</button><button class="ghost" id="no">Không cho phép</button></div></div>
+<button class="lb" id="lb" hidden aria-label="Đóng ảnh"><img id="lbi" alt="Ảnh phóng to"><span id="lbc"></span></button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,setPersistence,inMemoryPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,query,where,getDocs} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* DÁN firebaseConfig LẤY TỪ FIREBASE > Project settings > Your apps > Web app */
+var firebaseConfig={apiKey:"AIzaSyBOQkSV9wpP9r0AkWqy546nM4UlnpXjUMM",authDomain:"a4-4048e.firebaseapp.com",projectId:"a4-4048e",appId:"1:648760515990:web:cd1717d7bc3e7c55e091b7"};
+
+var $=function(i){return document.getElementById(i)};
+var cv=$("stars"),cx=cv.getContext("2d");
+function sky(){cv.width=innerWidth;cv.height=innerHeight;cx.clearRect(0,0,cv.width,cv.height);
+for(var i=0;i<150;i++){cx.globalAlpha=.3+Math.random()*.7;cx.fillStyle=i%9?"#fff":"#9fe9ff";
+cx.beginPath();cx.arc(Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.4+.2,0,6.3);cx.fill()}}
+sky();addEventListener("resize",sky);
+var N=["Lê Trần Mỹ Ái","Đoàn Lê Trâm Anh","Lê Nguyễn Kim Anh","Lê Thị Lan Anh","Lê Nguyễn Gia Bảo","Nguyễn Hoàng Bảo Châu","Trần Hoàng Bảo Duy","Nguyễn Vũ Quốc Đạt","Khê Thiên Hà","Bùi Nguyễn Khánh Hân","Trần Nguyễn Gia Hân","Nguyễn Hồng Minh Hoàng","Nguyễn Quốc Hùng","Nguyễn Gia Huy","Trần Xuân Khải","Nguyễn Bảo Khang","Nguyễn Hoàng Gia Khánh","Đoàn Ngọc Mai Khôi","Trần Minh Khôi","Trần Ngọc Trung Kiên","Nguyễn Hoàng Giáp Long","Huỳnh Tấn Lộc","Đặng Ngọc Thảo My","Nguyễn Hoàng Bảo Ngọc","Nguyễn Ngọc Tâm Nguyên","Nguyễn Văn Nhân","Nguyễn Hoàng Mẫn Nhi","Phạm Thị Bảo Nhi","Nguyễn Hoàng Bảo Như","Nguyễn Thanh Phong","Hàn Anh Quân","Nguyễn Võ Ngọc Quyên","Lê Tấn Tài","Hà Phương Thảo","Ngô Trọng Thắng","Hồ Minh Thiện","Thái Đức Thịnh","Bùi Ngọc Triều Tiên","Nguyễn Thị Hoài Trang","Nguyễn Thị Bích Trâm","Trần Quốc Trường","Nguyễn Minh Tuấn","Bùi Thị Ánh Tuyết","Huỳnh Nguyên Bảo Vy","Vũ Hạ Vy"];
+N.forEach(function(n){var o=document.createElement("option");o.value=n;$("ns").appendChild(o)});
+function plain(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim()}
+function email(n){return plain(n).replace(/ /g,".")+"@9a4.example.com"}
+function show(id){["v1","v2","v3","v4"].forEach(function(v){$(v).hidden=v!==id});scrollTo(0,0)}
+
+
+var auth=null,fdb=null,uid=null,myName="",pend=[],reg=true,hb=0,SID,ready=null;
+try{SID=sessionStorage.getItem("9a4sid")||Math.random().toString(36).slice(2);sessionStorage.setItem("9a4sid",SID)}catch(e){SID=Math.random().toString(36).slice(2)}
+if(firebaseConfig.apiKey.indexOf("AIza")===0){var app=initializeApp(firebaseConfig);auth=getAuth(app);fdb=getFirestore(app);ready=setPersistence(auth,inMemoryPersistence).catch(function(){})}
+else{$("cfg").textContent="Chưa nối Firebase: hãy dán firebaseConfig vào đầu phần script."}
+
+function mode(m){reg=m;$("at").textContent=m?"Tạo tài khoản":"Đăng nhập";$("go").textContent=m?"Tạo tài khoản":"Đăng nhập";$("sw").textContent=m?"Đã có tài khoản? Đăng nhập":"Chưa có tài khoản? Tạo mới";$("code").hidden=!m;$("err").textContent=""}
+function beat(){if(uid)updateDoc(doc(fdb,"profiles",uid),{sid:SID,seen:Date.now()}).catch(function(){})}
+function release(){return uid?updateDoc(doc(fdb,"profiles",uid),{sid:null,seen:0}).catch(function(){}):Promise.resolve()}
+addEventListener("pagehide",release);
+
+async function enter(user){
+  var s=await getDoc(doc(fdb,"profiles",user.uid)),p=s.exists()?s.data():null;
+  if(!p){await signOut(auth);return "Không tìm thấy hồ sơ tài khoản."}
+  if(p.seen&&Date.now()-p.seen<30000&&p.sid!==SID){await signOut(auth);return "Tên này đã được đăng nhập, không thể đăng nhập nữa."}
+  uid=user.uid;myName=p.name;beat();clearInterval(hb);hb=setInterval(beat,10000);
+  $("hello").textContent="Chào "+p.name+"!";pend=[];thumbs();$("pw").value="";$("e3").textContent="";
+  await gallery();show("v4");return ""}
+async function logout(){clearInterval(hb);await release();uid=null;await signOut(auth);mode(false);show("v1")}
+
+function thumbs(){var m=$("mine");m.innerHTML="";pend.forEach(function(d){var im=new Image();im.alt="Ảnh sắp đăng";im.src=d;m.appendChild(im)})}
+function shrink(f){return new Promise(function(ok){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var m=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.7))};im.onerror=function(){URL.revokeObjectURL(u);ok(null)};im.src=u})}
+
+var ROWS=[],NAMES={};
+async function gallery(){
+  $("cnt").textContent="Đang tải ảnh...";
+  try{var a=await getDocs(collection(fdb,"photos")),b=await getDocs(collection(fdb,"profiles"));
+    ROWS=a.docs.map(function(d){return{id:d.id,uid:d.data().uid}});NAMES={};b.docs.forEach(function(d){NAMES[d.id]=d.data().name})}
+  catch(e){$("cnt").textContent="Không tải được ảnh. Thử Làm mới nhé.";return}
+  drawPeople()}
+function drawPeople(){
+  var c={},l=$("people");l.innerHTML="";
+  ROWS.forEach(function(x){c[x.uid]=(c[x.uid]||0)+1});
+  var ids=Object.keys(NAMES).sort(function(a,b){return a===uid?-1:b===uid?1:NAMES[a].localeCompare(NAMES[b],"vi")});
+  ids.forEach(function(id){var b=document.createElement("button"),a=document.createElement("b"),n=document.createElement("span");
+    b.className="nb"+(id===uid?" me":"");a.textContent=(id===uid?"Bạn: ":"")+NAMES[id];n.textContent=(c[id]||0)+" ảnh";
+    b.appendChild(a);b.appendChild(n);b.onclick=function(){see(id,NAMES[id])};l.appendChild(b)});
+  $("cnt").textContent=ROWS.length?"Bấm vào tên để xem ảnh. Tổng cộng "+ROWS.length+" ảnh.":"Chưa ai đăng ảnh.";
+  $("plist").hidden=false;$("pview").hidden=true}
+async function see(id,name){
+  var mine=id===uid;$("plist").hidden=true;$("pview").hidden=false;
+  $("pt").textContent=mine?"Ảnh của bạn":"Ảnh của "+name;$("pup").hidden=!mine;
+  var g=$("pg");g.innerHTML="";var h=document.createElement("p");h.className="hint";h.textContent="Đang tải ảnh...";g.appendChild(h);
+  var list=[];
+  try{var q=await getDocs(query(collection(fdb,"blobs"),where("uid","==",id)));list=q.docs.map(function(d){return{id:d.id,data:d.data().data}})}
+  catch(e){h.textContent="Không tải được ảnh.";return}
+  g.innerHTML="";
+  if(!list.length){var p=document.createElement("p");p.className="hint";p.textContent=mine?"Bạn chưa đăng ảnh nào.":"Bạn này chưa đăng ảnh.";g.appendChild(p)}
+  list.forEach(function(x){
+    var t=document.createElement("div"),b=document.createElement("button"),im=new Image();
+    t.className="tile";b.className="pb";b.setAttribute("aria-label","Xem ảnh của "+name);im.alt="Ảnh của "+name;im.src=x.data;b.appendChild(im);
+    b.onclick=function(){$("lbi").src=x.data;$("lbi").alt=im.alt;$("lbc").textContent=name;$("lb").hidden=false};t.appendChild(b);
+    if(mine){var d=document.createElement("button");d.className="del";d.textContent="Xóa";d.setAttribute("aria-label","Xóa ảnh");d.onclick=function(){del(x,d)};t.appendChild(d)}
+    g.appendChild(t)})}
+async function del(x,d){
+  if(d.dataset.s!=="1"){d.dataset.s="1";d.textContent="Chắc chứ?";setTimeout(function(){d.dataset.s="";d.textContent="Xóa"},3000);return}
+  d.disabled=true;
+  try{await deleteDoc(doc(fdb,"photos",x.id));await deleteDoc(doc(fdb,"blobs",x.id))}catch(e){d.disabled=false;d.textContent="Lỗi";return}
+  await gallery();see(uid,myName)}
+
+var qrDone="";
+function showQR(){var u=location.href.split("#")[0];
+if(qrDone!==u){$("qrbox").innerHTML="";if(window.QRCode){new QRCode($("qrbox"),{text:u,width:220,height:220,colorDark:"#070A1F",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});qrDone=u}else{$("qrbox").style.lineHeight="1.5";$("qrbox").textContent="Không tải được mã QR, kiểm tra mạng nhé."}}
+$("qrurl").textContent=u;$("qr").hidden=false}
+[].forEach.call(document.querySelectorAll(".qrb"),function(b){b.onclick=showQR});
+$("qrx").onclick=function(){$("qr").hidden=true};
+$("start").onclick=function(){mode(true);show("v2")};
+$("back").onclick=function(){show("v1")};
+$("sw").onclick=function(){mode(!reg)};
+$("go").onclick=async function(){
+  var e=$("err"),n=$("nm").value.trim(),p=$("pw").value,c=$("code").value.trim(),cred;e.textContent="";
+  if(!auth){e.textContent="Trang chưa được nối với Firebase.";return}
+  if(!plain(n)||p.length<6){e.textContent="Nhập tên và mật khẩu từ 6 ký tự.";return}
+  if(reg&&!c){e.textContent="Nhập mã lớp.";return}
+  $("go").disabled=true;
+  try{await ready;
+    if(reg){cred=await createUserWithEmailAndPassword(auth,email(n),p);
+      try{await setDoc(doc(fdb,"profiles",cred.user.uid),{name:n,code:c,sid:null,seen:0})}
+      catch(x){await cred.user.delete().catch(function(){});throw{code:"bad-code"}}}
+    else cred=await signInWithEmailAndPassword(auth,email(n),p)}
+  catch(x){var k=(x&&x.code)||"";e.textContent=k==="bad-code"?"Sai mã lớp.":k==="auth/email-already-in-use"?"Tên này đã có tài khoản. Hãy đăng nhập.":reg?"Không tạo được tài khoản.":"Sai tên hoặc mật khẩu.";$("go").disabled=false;return}
+  var m=await enter(cred.user);$("go").disabled=false;if(m)e.textContent=m};
+
+var perm=null;try{perm=localStorage.getItem("9a4perm")}catch(e){}
+function applyPerm(){$("file").multiple=perm==="1";$("perm").hidden=perm!=="0"}
+applyPerm();
+function setPerm(v){perm=v;try{if(v===null)localStorage.removeItem("9a4perm");else localStorage.setItem("9a4perm",v)}catch(e){}applyPerm()}
+$("file").onclick=function(e){if(perm===null){e.preventDefault();$("ask").hidden=false;$("yes").focus()}};
+$("yes").onclick=function(){setPerm("1");$("ask").hidden=true;$("file").click()};
+$("no").onclick=function(){setPerm("0");$("ask").hidden=true;$("file").click()};
+$("perm").onclick=function(){setPerm(null);$("ask").hidden=false;$("yes").focus()};
+$("file").onchange=function(){var fs=[].slice.call(this.files);this.value="";Promise.all(fs.map(shrink)).then(function(a){a.forEach(function(d){if(d&&d.length<850000)pend.push(d)});thumbs()})};
+$("post").onclick=async function(){
+  var e=$("e3");e.textContent="";if(!pend.length){e.textContent="Chọn ít nhất 1 ảnh.";return}
+  $("post").disabled=true;e.textContent="Đang đăng ảnh...";
+  while(pend.length){
+    var id=doc(collection(fdb,"photos")).id;
+    try{await setDoc(doc(fdb,"blobs",id),{uid:uid,data:pend[0]});await setDoc(doc(fdb,"photos",id),{uid:uid,t:Date.now()})}
+    catch(x){e.textContent="Không đăng được ảnh, thử lại nhé.";$("post").disabled=false;thumbs();return}
+    pend.shift()}
+  thumbs();await gallery();$("post").disabled=false;e.textContent="";show("v4");see(uid,myName)};
+$("skip").onclick=async function(){await gallery();show("v4")};
+$("ref").onclick=gallery;
+$("pback").onclick=drawPeople;
+$("pup").onclick=function(){$("e3").textContent="";show("v3")};
+$("add").onclick=function(){$("e3").textContent="";show("v3")};
+$("out1").onclick=logout;$("out2").onclick=logout;
+$("lb").onclick=function(){this.hidden=true};
+</script>
+</body>
+</html>
